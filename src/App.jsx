@@ -1,4 +1,4 @@
-import React, { useState, useCallback, useRef } from "react";
+import React, { useState, useCallback } from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import { LoadingScreen } from "./components/LoadingScreen";
 import { ScrollProgress } from "./components/ScrollProgress";
@@ -20,27 +20,12 @@ import { FAQ } from "./sections/FAQ";
 import { Contact } from "./sections/Contact";
 import { Footer } from "./sections/Footer";
 
-// Birthday Sale Campaign Components
-import { useCampaign } from "./hooks/useCampaign";
-import { BirthdaySaleModal } from "./components/campaign/BirthdaySaleModal";
-import { BirthdayBadge } from "./components/campaign/BirthdayBadge";
-import { CampaignErrorBoundary } from "./components/campaign/CampaignErrorBoundary";
-
 // Portfolio Page Component
 const Portfolio = () => {
   const [loading, setLoading] = useState(true);
-  const campaign = useCampaign();
-  const campaignRef = useRef(campaign);
-  campaignRef.current = campaign;
-  const hasAutoOpenedModalRef = useRef(false);
 
   const handleLoadingComplete = useCallback(() => {
     setLoading(false);
-    if (!hasAutoOpenedModalRef.current) {
-      hasAutoOpenedModalRef.current = true;
-      // Automatically open the Birthday Sale modal above the homepage once loading reaches 100%
-      campaignRef.current.openModal();
-    }
   }, []);
 
   return (
@@ -73,12 +58,6 @@ const Portfolio = () => {
             <Contact />
             <Footer />
           </main>
-
-          {/* Birthday Sale Campaign Modal & Floating Reopen Badge */}
-          <CampaignErrorBoundary>
-            <BirthdaySaleModal campaign={campaign} />
-            <BirthdayBadge campaign={campaign} />
-          </CampaignErrorBoundary>
 
           {/* Scroll back to top control */}
           <ScrollToTop />
